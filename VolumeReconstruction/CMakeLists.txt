@@ -67,6 +67,17 @@ install(TARGETS ${PROJECT_NAME} EXPORT IGSIO
   ARCHIVE DESTINATION ${IGSIO_INSTALL_LIB_DIR} COMPONENT Development)
 install(FILES ${${PROJECT_NAME}_HDRS}
   DESTINATION ${IGSIO_INCLUDE_INSTALL} COMPONENT Development)
+# On non-MSVC/Xcode platforms the headers are not in _HDRS; install them unconditionally.
+install(FILES
+    fixed.h
+    vtkIGSIOPasteSliceIntoVolume.h
+    vtkIGSIOPasteSliceIntoVolumeHelperCommon.h
+    vtkIGSIOPasteSliceIntoVolumeHelperOptimized.h
+    vtkIGSIOPasteSliceIntoVolumeHelperUnoptimized.h
+    vtkIGSIOVolumeReconstructor.h
+    vtkIGSIOFillHolesInVolume.h
+    vtkIGSIOFanAngleDetectorAlgo.h
+  DESTINATION ${IGSIO_INCLUDE_INSTALL} COMPONENT Development)
 string(TOLOWER "${PROJECT_NAME}" _lower_name)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${_lower_name}_export.h
   DESTINATION ${IGSIO_INCLUDE_INSTALL} COMPONENT Development)
