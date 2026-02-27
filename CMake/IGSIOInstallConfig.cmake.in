@@ -1,0 +1,26 @@
+#-----------------------------------------------------------------------------
+#
+# IGSIOConfig.cmake — IGSIO CMake configuration file for install-tree use.
+#
+# Compute the installation prefix from this file's location:
+#   <prefix>/lib/cmake/IGSIO/IGSIOConfig.cmake  →  <prefix>
+get_filename_component(_IGSIO_PREFIX "${CMAKE_CURRENT_LIST_FILE}" PATH)
+get_filename_component(_IGSIO_PREFIX "${_IGSIO_PREFIX}" PATH)
+get_filename_component(_IGSIO_PREFIX "${_IGSIO_PREFIX}" PATH)
+
+# Include directories for each IGSIO component (all headers are installed
+# flat into include/@IGSIO_INSTALL_FOLDERNAME@/).
+set(VTKIGSIOCOMMON_INCLUDE_DIRS
+  "${_IGSIO_PREFIX}/include/@IGSIO_INSTALL_FOLDERNAME@")
+set(VTKSEQUENCEIO_INCLUDE_DIRS
+  "${_IGSIO_PREFIX}/include/@IGSIO_INSTALL_FOLDERNAME@")
+set(VTKVOLUMERECONSTRUCTION_INCLUDE_DIRS
+  "${_IGSIO_PREFIX}/include/@IGSIO_INSTALL_FOLDERNAME@")
+set(VTKIGSIOCALIBRATION_INCLUDE_DIRS
+  "${_IGSIO_PREFIX}/include/@IGSIO_INSTALL_FOLDERNAME@")
+
+set(IGSIO_BUILD_SEQUENCEIO           "@IGSIO_BUILD_SEQUENCEIO@")
+set(IGSIO_BUILD_VOLUMERECONSTRUCTION "@IGSIO_BUILD_VOLUMERECONSTRUCTION@")
+
+# Import the exported targets.
+include("${CMAKE_CURRENT_LIST_DIR}/IGSIOTargets.cmake")

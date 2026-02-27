@@ -189,4 +189,25 @@ else()
   list(APPEND IGSIO_INSTALL_CMAKE_FILES} "${CMAKE_CURRENT_BINARY_DIR}/IGSIOConfigVersion.cmake")
   include(${CMAKE_SOURCE_DIR}/CMake/GenerateIGSIOConfig.cmake)
 
+  # Install all IGSIO targets from the install tree.
+  install(EXPORT IGSIO
+    DESTINATION lib/cmake/IGSIO
+    FILE IGSIOTargets.cmake
+    COMPONENT Development)
+
+  # Install the install-tree config and version files.
+  configure_file(
+    ${CMAKE_SOURCE_DIR}/CMake/IGSIOInstallConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/IGSIOConfig.cmake.install
+    @ONLY)
+  install(FILES
+    ${CMAKE_CURRENT_BINARY_DIR}/IGSIOConfig.cmake.install
+    DESTINATION lib/cmake/IGSIO
+    RENAME IGSIOConfig.cmake
+    COMPONENT Development)
+  install(FILES
+    ${CMAKE_CURRENT_BINARY_DIR}/IGSIOConfigVersion.cmake
+    DESTINATION lib/cmake/IGSIO
+    COMPONENT Development)
+
 endif()
