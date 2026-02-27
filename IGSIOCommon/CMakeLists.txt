@@ -5,7 +5,21 @@ if (IGSIO_USE_3DSlicer)
   find_package(Slicer REQUIRED)
 else()
   find_package(vtkAddon REQUIRED)
-  include(${vtkAddon_DIR}/vtkAddonTargets.cmake)
+  if(EXISTS "${vtkAddon_DIR}/vtkAddonTargets.cmake")
+    include(${vtkAddon_DIR}/vtkAddonTargets.cmake)
+  else()
+    # vtkAddon was installed without CMake export rules (flat cmake/ layout).
+    # Create the imported target from the installed library and include dirs.
+    find_library(_vtkAddon_LIB
+      NAMES vtkAddon
+      PATHS "${vtkAddon_LIB_DIR}"
+      NO_DEFAULT_PATH)
+    add_library(vtkAddon SHARED IMPORTED)
+    set_target_properties(vtkAddon PROPERTIES
+      IMPORTED_LOCATION "${_vtkAddon_LIB}"
+      INTERFACE_INCLUDE_DIRECTORIES "${vtkAddon_INCLUDE_DIRS}")
+    unset(_vtkAddon_LIB)
+  endif()
 endif()
 
 # --------------------------------------------------------------------------
@@ -100,10 +114,15 @@ install(TARGETS ${PROJECT_NAME} EXPORT IGSIO
   RUNTIME DESTINATION ${IGSIO_INSTALL_BIN_DIR} COMPONENT RuntimeLibraries
   LIBRARY DESTINATION ${IGSIO_INSTALL_LIB_DIR} COMPONENT RuntimeLibraries
   ARCHIVE DESTINATION ${IGSIO_INSTALL_LIB_DIR} COMPONENT Development)
-install(FILES ${${PROJECT_NAME}_HDRS}
+file(GLOB _${PROJECT_NAME}_INSTALL_HDRS
+  "${CMAKE_CURRENT_SOURCE_DIR}/*.h"
+  "${CMAKE_CURRENT_SOURCE_DIR}/*.txx")
+install(FILES ${_${PROJECT_NAME}_INSTALL_HDRS}
   DESTINATION ${IGSIO_INCLUDE_INSTALL} COMPONENT Development)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}_export.h
+string(TOLOWER "${PROJECT_NAME}" _lower_name)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${_lower_name}_export.h
   DESTINATION ${IGSIO_INCLUDE_INSTALL} COMPONENT Development)
+unset(_lower_name)
 
 foreach(p IN LISTS ${PROJECT_NAME}_INCLUDE_DIRS)
   target_include_directories(${PROJECT_NAME} PUBLIC $<BUILD_INTERFACE:${p}>)

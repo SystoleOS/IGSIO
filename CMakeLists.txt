@@ -172,6 +172,8 @@ else()
     ${CMAKE_CURRENT_SOURCE_DIR}/igsioConfigure.h.in
     ${CMAKE_CURRENT_BINARY_DIR}/igsioConfigure.h
     )
+  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/igsioConfigure.h
+    DESTINATION ${IGSIO_INCLUDE_INSTALL} COMPONENT Development)
 
   add_subdirectory(Codecs)
   add_subdirectory(IGSIOCommon)

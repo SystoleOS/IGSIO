@@ -4,7 +4,9 @@
 #
 # Compute the installation prefix from this file's location:
 #   <prefix>/lib/cmake/IGSIO/IGSIOConfig.cmake  →  <prefix>
+#   (4 PATH operations: file → IGSIO/ → cmake/ → lib/ → prefix)
 get_filename_component(_IGSIO_PREFIX "${CMAKE_CURRENT_LIST_FILE}" PATH)
+get_filename_component(_IGSIO_PREFIX "${_IGSIO_PREFIX}" PATH)
 get_filename_component(_IGSIO_PREFIX "${_IGSIO_PREFIX}" PATH)
 get_filename_component(_IGSIO_PREFIX "${_IGSIO_PREFIX}" PATH)
 
