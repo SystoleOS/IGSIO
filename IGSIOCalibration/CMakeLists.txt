@@ -37,6 +37,9 @@ target_link_libraries(vtk${PROJECT_NAME} PUBLIC ${${PROJECT_NAME}_LIBS})
 set_property(GLOBAL APPEND PROPERTY IGSIO_TARGETS vtk${PROJECT_NAME})
 
 GENERATE_EXPORT_HEADER(vtk${PROJECT_NAME})
+string(TOLOWER ${PROJECT_NAME} _lower_name)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/vtk${_lower_name}_export.h
+  DESTINATION "${IGSIO_INCLUDE_INSTALL}" COMPONENT Development)
 
 # --------------------------------------------------------------------------
 # Set external MS project
