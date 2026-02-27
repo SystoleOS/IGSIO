@@ -88,7 +88,20 @@ endif()
 
 # --------------------------------------------------------------------------
 # Try to find VTK and include its settings (otherwise complain)
-find_package(VTK NO_MODULE REQUIRED PATHS ${VTK_DIR} NO_DEFAULT_PATH)
+find_package(VTK NO_MODULE REQUIRED PATHS ${VTK_DIR} NO_DEFAULT_PATH
+  COMPONENTS
+    CommonCore
+    CommonDataModel
+    CommonSystem
+    FiltersGeneral
+    FiltersSources
+    ImagingCore
+    ImagingMath
+    ImagingStatistics
+    IOImage
+    IOLegacy
+    IOXMLParser
+    vtksys)
 if(VTK_FOUND AND VTK_VERSION VERSION_LESS 8.9.0)
   include(${VTK_USE_FILE})
 endif()
